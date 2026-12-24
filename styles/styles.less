@@ -9,6 +9,11 @@
   overflow: unset;
 }
 
+.html_editor.html_editor__summernote .note-editor.note-frame {
+  background: white;
+  border-radius: 4px;
+}
+
 .html_editor.html_editor__summernote .note-editor {
   height: 100%;
   display: flex;
@@ -23,6 +28,7 @@
   }
 
   .note-editing-area {
+    border-radius: 0 0 3px 3px;
     height: 100%;
 
     &.no-text-select {
@@ -30,6 +36,7 @@
     }
 
     .note-editable {
+      box-sizing: border-box;
       height: 100% !important;
     }
 
@@ -111,5 +118,21 @@
 
   .plaintext_switcher {
     margin: 1px 12px;
+  }
+}
+
+@layer summernote {
+  /* Preserve table attributes and inline styles in the email body. */
+  .html_editor.html_editor__summernote .note-editor .note-editable {
+    table {
+      width: revert-layer;
+      border-collapse: revert-layer;
+    }
+
+    td,
+    th {
+      border: revert-layer;
+      padding: revert-layer;
+    }
   }
 }
